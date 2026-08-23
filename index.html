@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="OSS">
 <title>OSS — revisão de jiu-jitsu</title>
 <style>
   /* ============================================================
@@ -319,7 +325,14 @@
     background:var(--marrom-tint);border:1px solid #ddc9b5;border-left:4px solid var(--marrom);
     color:#5a3a1f;padding:11px 14px;border-radius:9px;font-size:13px;margin-bottom:16px;
   }
+  .banner.nag{background:#faf4e6;border-color:#e6d5ac;border-left-color:var(--grau);color:#5c4718}
   .hidden{display:none!important}
+
+  /* Telas sem teclado não têm o que fazer com "espaço" e "1 2 3 4" */
+  @media (hover:none) and (pointer:coarse){
+    .kbd-hint{display:none}
+    .grade .g-key{display:none}
+  }
 
   ::selection{background:var(--azul);color:#fff}
   @media(max-width:520px){
@@ -361,6 +374,7 @@
   </nav>
 
   <div id="banner" class="banner hidden"></div>
+  <div id="backup-nag" class="banner nag hidden"></div>
 
   <!-- TREINAR -->
   <section id="view-review">
@@ -384,8 +398,8 @@
     <div class="stat-grid" id="stat-grid"></div>
     <div class="note">
       Este app afia o lado <b>declarativo</b> do jiu-jitsu — nomes, sequências e "quando ele faz X, eu faço Y".
-      O lado motor se constrói no tatame. Na volta de lesão, priorize os cards de <b>defesa e fuga</b>,
-      taipe o dedo e role leve: conhecimento afiado enquanto o corpo volta no ritmo dele.
+      O lado motor se constrói no tatame. Quando o corpo não estiver 100%, priorize os cards de
+      <b>defesa e fuga</b> e role leve: dá pra manter o conhecimento afiado enquanto o físico volta no ritmo dele.
     </div>
   </section>
 </div>
@@ -462,7 +476,7 @@ function seedDeck(){
     c("Por que 'posição antes de finalização'?","Controle estável gera finalização de baixo risco. Caçar a finalização sem posição devolve posição e energia ao adversário.","Conceito","conceito"),
     c("Levantada técnica (technical stand-up)","Mão-base atrás, joelho oposto sobe; retire a perna de base por baixo e suba mantendo mão e cotovelo protegendo a linha média.","Movimento base","mecânica"),
     c("Sua queda de wrestling + a defesa dela","Single/double leg. Defesa = sprawl: quadril pesado, cabeça pra cima, afaste as pernas.","Quedas","gatilho"),
-    c("Não quero trocar queda em pé hoje (dedo) — opção segura?","Puxar para a guarda com pegada firme (gola + manga), sentar controlando. Nunca sentar 'solto' na frente dele.","Quedas","problema"),
+    c("Não quero trocar queda em pé hoje — opção segura?","Puxar para a guarda com pegada firme (gola + manga), sentar controlando. Nunca sentar 'solto' na frente dele.","Quedas","problema"),
     c("Raspagem de tesoura (scissor)","Pegada gola + manga, quebre a postura. Um joelho atravessa o abdômen, a outra perna 'corta' a base. Puxe a manga e raspe para o lado do joelho atravessado.","Guarda fechada","mecânica"),
     c("Raspagem pêndulo / flower","Controle uma manga e abrace a perna do mesmo lado. Balance o quadril, tire o ângulo e use o embalo do pêndulo para levá-lo por cima do ombro.","Guarda fechada","mecânica"),
     c("Hip bump (raspagem de quadril)","Sente com a mão-base atrás, jogue o quadril à frente batendo o ombro no peito dele e passe por cima montando.","Guarda fechada","mecânica"),
@@ -497,7 +511,7 @@ function seedDeck(){
     c("Defender a chave de braço (montada/guarda)","Junte as mãos (pegada de mão), esconda o cotovelo, gire para dentro (hitchhiker) ou empilhe e gire seguindo o polegar dele.","Defesa de finalização","mecânica"),
     c("Defender o triângulo","Postura, uma mão no chão longe, empilhe o quadril, gire a cabeça para o lado da perna e livre o ombro.","Defesa de finalização","mecânica"),
     c("Regra de ouro contra qualquer estrangulamento de mão/gola","Bater cedo. Mão na pegada dele antes de tudo, queixo colado, nunca 'esperar pra ver'.","Defesa de finalização","gatilho"),
-    c("Voltando de lesão: filtro pra escolher o que treinar","Prefira defesa/fuga e posições sem briga pesada de pegada. Taipe o dedo, role leve/flow, bata cedo. Conhecimento afiado, corpo no ritmo dele.","Conceito","conceito"),
+    c("Corpo não está 100% — filtro pra escolher o que treinar","Prefira defesa/fuga e posições sem briga pesada de pegada. Role leve/flow e bata cedo. Conhecimento afiado, corpo no ritmo dele.","Conceito","conceito"),
   ];
 }
 
@@ -596,7 +610,7 @@ async function grade(g){
   }
   session.revealed = false;
   await persist();
-  renderReview(); renderBelt();
+  renderReview(); renderBelt(); renderNag();
 }
 
 /* ---------- Persistência ---------- */
@@ -656,7 +670,7 @@ function renderReview(){
         <div class="card-face"><div class="face-front">${escapeHtml(card.front)}</div></div>
         <div class="prompt-hint">responda de cabeça, depois revele</div>
       </div>
-      <button class="reveal-btn" id="reveal">Revelar &nbsp;·&nbsp; espaço</button>`;
+      <button class="reveal-btn" id="reveal">Revelar<span class="kbd-hint">&nbsp;·&nbsp; espaço</span></button>`;
     document.getElementById('reveal').onclick = ()=>{ session.revealed=true; renderReview(); };
   } else {
     body.innerHTML = `<div class="card">${chips}
@@ -785,6 +799,24 @@ async function saveCard(){
   renderManage(); renderReview(); renderBelt();
 }
 
+/* ---------- Lembrete de backup ----------
+   O progresso vive só neste navegador, e o Safari descarta storage de
+   sites não visitados por alguns dias. Cutuca quem já estudou e não
+   exportou nada, ou não exporta há BACKUP_DIAS.                      */
+const BACKUP_DIAS = 14;
+function renderNag(){
+  const el = document.getElementById('backup-nag');
+  const hide = () => el.classList.add('hidden');
+  if(!deck.some(c => c.reps > 0)) return hide();          // nada a perder ainda
+  const last = meta.lastExport || 0;
+  const dias = last ? Math.floor((Date.now() - last) / DAY) : null;
+  if(last && dias < BACKUP_DIAS) return hide();
+  el.innerHTML = last
+    ? `Seu último backup foi há <b>${dias} dias</b>. O progresso vive só neste navegador — exporte em <b>Baralho</b>.`
+    : `Você ainda não exportou nenhum backup. O progresso vive só neste navegador — exporte em <b>Baralho</b>.`;
+  el.classList.remove('hidden');
+}
+
 /* ---------- Import / Export / Reset ---------- */
 function exportDeck(){
   const data = JSON.stringify(deck.map(({id,ease,interval,due,reps,lapses,...rest})=>({...rest,ease,interval,due,reps,lapses})), null, 2);
@@ -793,6 +825,8 @@ function exportDeck(){
   const a = document.createElement('a');
   a.href=url; a.download='oss-baralho.json'; a.click();
   URL.revokeObjectURL(url);
+  meta.lastExport = Date.now();
+  persist().then(renderNag);
 }
 async function doImport(){
   try{
@@ -824,7 +858,7 @@ function switchView(v){
   if(v==='stats') renderStats();
 }
 function escapeHtml(s){ return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])).replace(/\n/g,'<br>'); }
-function renderAll(){ renderReview(); renderManage(); renderStats(); renderBelt(); }
+function renderAll(){ renderReview(); renderManage(); renderStats(); renderBelt(); renderNag(); }
 
 /* ---------- Boot ---------- */
 async function boot(){

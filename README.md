@@ -12,9 +12,15 @@ faz X, eu faço Y". O lado motor se constrói no tatame.
 python3 -m http.server 8000   # depois abra http://localhost:8000
 ```
 
-Um servidor local é necessário porque as fontes são carregadas de `fonts/`;
-abrindo o `index.html` direto pelo `file://` o Chrome bloqueia os `woff2` e a
-tipografia cai no fallback do sistema. O resto do app funciona normalmente.
+Funciona também abrindo o `index.html` direto pelo `file://`.
+
+Para hospedar num subdiretório, a URL precisa **terminar em barra**
+(`exemplo.com/oss/`, não `exemplo.com/oss`): os caminhos de `fonts/`, `icons/`
+e `manifest.json` são relativos e, sem a barra, resolvem contra a raiz do
+domínio. A maioria dos servidores redireciona sozinha; vale conferir.
+
+No celular, *Adicionar à Tela de Início* instala o app em tela cheia — o
+`manifest.json` e os ícones em `icons/` cuidam do nome e da arte.
 
 ## Como funciona
 
@@ -26,6 +32,8 @@ tipografia cai no fallback do sistema. O resto do app funciona normalmente.
   como Artifact). Nada sai da sua máquina.
 - **Backup:** *Baralho → Exportar backup* gera um JSON. Use antes de trocar de
   navegador — `localStorage` é por origem e some se você limpar os dados do site.
+  O app lembra a data do último export e avisa depois de 14 dias. Vale levar a
+  sério no iOS: o Safari descarta storage de sites não visitados por alguns dias.
 
 ## Atalhos
 
