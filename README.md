@@ -67,6 +67,12 @@ marcador não sustenta corpo de texto nem rótulo pequeno. Os destaques usam as 
 quatro notas são pedaços de faixa com ponteira preta, na progressão
 branca → azul → roxa → marrom.
 
+## Desenvolvimento
+
+`CLAUDE.md` descreve como mexer no código: comandos, arquitetura e as armadilhas
+já pagas. `DESENVOLVIMENTO.md` registra as decisões de projeto e o porquê delas —
+leia antes de desfazer algo que pareça estranho.
+
 ## Licenças
 
 Código sob MIT (veja `LICENSE`). As fontes são SIL OFL 1.1 e vão com suas
