@@ -116,9 +116,9 @@
   body{
     background-color:var(--paper);
     background-image:
-      repeating-linear-gradient(90deg, rgba(21,24,29,.030) 0 1px, transparent 1px 7px),
-      repeating-linear-gradient(0deg,  rgba(21,24,29,.030) 0 1px, transparent 1px 7px),
-      repeating-linear-gradient(45deg, rgba(21,24,29,.014) 0 1px, transparent 1px 5px);
+      repeating-linear-gradient(90deg, rgba(21,24,29,.016) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(0deg,  rgba(21,24,29,.016) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(45deg, rgba(21,24,29,.007) 0 1px, transparent 1px 5px);
     color:var(--ink);
     font-family:var(--sans);
     font-size:16px;
@@ -127,15 +127,6 @@
     text-rendering:optimizeLegibility;
   }
   .wrap{max-width:730px;margin:0 auto;padding:0 16px 96px}
-
-  /* Utilitário: sobrepõe a trama do tecido num elemento */
-  .weave{position:relative}
-  .weave::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 1px, transparent 1px 5px),
-      repeating-linear-gradient(0deg,  rgba(0,0,0,.07)      0 1px, transparent 1px 5px);
-  }
 
   /* ---------- Cabeçalho + faixa ---------- */
   header{padding:26px 0 10px}
@@ -180,7 +171,7 @@
   nav.tabs{display:flex;gap:6px;margin:22px 0 24px;border-bottom:2px solid var(--line)}
   .tab{
     flex:1;text-align:center;padding:11px 8px;cursor:pointer;user-select:none;
-    font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.11em;
+    font-family:var(--display);font-weight:400;font-size:23px;
     color:var(--ink-faint);background:none;border:none;
     border-bottom:3px solid transparent;margin-bottom:-2px;
     transition:color .15s, border-color .15s;
@@ -224,7 +215,7 @@
   .reveal-btn{
     margin:16px 0 4px;width:100%;padding:17px;border:none;border-radius:10px;cursor:pointer;
     background:var(--azul);color:#fff;font-family:var(--sans);
-    text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:15px;
+    font-family:var(--display);font-weight:400;font-size:23px;
     box-shadow:var(--shadow-md);overflow:hidden;position:relative;
     border-bottom:5px solid var(--preta);   /* ponteira */
     transition:filter .15s, transform .05s;
@@ -242,24 +233,13 @@
     border-bottom:5px solid var(--preta);   /* ponteira */
     transition:filter .15s, transform .05s;
   }
-  .reveal-btn::before,.grade::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.09) 0 1px, transparent 1px 5px),
-      repeating-linear-gradient(0deg,  rgba(0,0,0,.06)       0 1px, transparent 1px 5px);
-  }
-  .reveal-btn>*{position:relative;z-index:1}
   .grade:hover{filter:brightness(1.08)}
   .grade:active{transform:translateY(1px)}
-  .grade>*{position:relative;z-index:1}
-  .grade .g-label{text-transform:uppercase;letter-spacing:.07em;font-weight:800;font-size:13px}
+  .grade .g-label{font-family:var(--display);font-weight:400;font-size:18px;line-height:1.1}
   .grade .g-int{font-family:var(--mono);font-size:11px;opacity:.9}
   .grade .g-key{font-size:9px;opacity:.62;font-family:var(--mono)}
-  /* faixa branca: trama mais fraca pra não sujar, mas a ponteira continua preta */
+  /* faixa branca: ponteira preta continua, como no quimono */
   .g-again{--belt:var(--branca);color:var(--ink);border-color:var(--line-strong);border-bottom-color:var(--preta)}
-  .g-again::before{background-image:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.6) 0 1px, transparent 1px 5px),
-      repeating-linear-gradient(0deg,  rgba(21,24,29,.045)  0 1px, transparent 1px 5px)}
   .g-hard {--belt:var(--azul)}
   .g-good {--belt:var(--roxa)}
   .g-easy {--belt:var(--marrom)}
@@ -287,8 +267,8 @@
 
   .pos-group{margin-bottom:26px}
   .pos-group h3{
-    text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:12px;
-    color:var(--azul);margin:0 0 10px;display:flex;align-items:center;gap:10px;
+    font-family:var(--display);font-weight:400;font-size:22px;
+    color:var(--azul);margin:0 0 10px;display:flex;align-items:baseline;gap:10px;
     padding-bottom:7px;border-bottom:2px solid var(--azul-tint);
   }
   .pos-group h3 .count{
@@ -387,7 +367,7 @@
       <small>revisão espaçada · jiu-jitsu</small>
     </div>
     <div class="belt" aria-label="faixa de progresso do dia">
-      <div class="belt-body weave"></div>
+      <div class="belt-body"></div>
       <div class="ponteira" id="ponteira">
         <div class="grau" data-i="0"></div>
         <div class="grau" data-i="1"></div>
