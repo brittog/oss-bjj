@@ -8,7 +8,8 @@
 <style>
   /* ============================================================
      Fontes auto-hospedadas (fonts/) — nada carregado do Google
-     Sedgwick Ave Display · Fira Sans · Fira Mono — SIL OFL 1.1
+     Sedgwick Ave Display · IBM Plex Sans · IBM Plex Mono — SIL OFL 1.1
+     A Plex Sans é um único arquivo variável (eixo wght 100–700)
      ============================================================ */
   @font-face{
     font-family:'Sedgwick Ave Display'; font-style:normal; font-weight:400; font-display:swap;
@@ -21,66 +22,37 @@
     unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
   }
   @font-face{
-    font-family:'Fira Sans'; font-style:normal; font-weight:400; font-display:swap;
-    src:url('fonts/fira-sans-400-latin.woff2') format('woff2');
+    font-family:'IBM Plex Sans'; font-style:normal; font-weight:100 700; font-display:swap;
+    src:url('fonts/ibm-plex-sans-var-latin.woff2') format('woff2-variations'),
+        url('fonts/ibm-plex-sans-var-latin.woff2') format('woff2');
     unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face{
-    font-family:'Fira Sans'; font-style:normal; font-weight:400; font-display:swap;
-    src:url('fonts/fira-sans-400-latin-ext.woff2') format('woff2');
+    font-family:'IBM Plex Sans'; font-style:normal; font-weight:100 700; font-display:swap;
+    src:url('fonts/ibm-plex-sans-var-latin-ext.woff2') format('woff2-variations'),
+        url('fonts/ibm-plex-sans-var-latin-ext.woff2') format('woff2');
     unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
   }
   @font-face{
-    font-family:'Fira Sans'; font-style:normal; font-weight:500; font-display:swap;
-    src:url('fonts/fira-sans-500-latin.woff2') format('woff2');
+    font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap;
+    src:url('fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
     unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face{
-    font-family:'Fira Sans'; font-style:normal; font-weight:500; font-display:swap;
-    src:url('fonts/fira-sans-500-latin-ext.woff2') format('woff2');
+    font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap;
+    src:url('fonts/ibm-plex-mono-400-latin-ext.woff2') format('woff2');
     unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
   }
   @font-face{
-    font-family:'Fira Sans'; font-style:normal; font-weight:700; font-display:swap;
-    src:url('fonts/fira-sans-700-latin.woff2') format('woff2');
+    font-family:'IBM Plex Mono'; font-style:normal; font-weight:700; font-display:swap;
+    src:url('fonts/ibm-plex-mono-700-latin.woff2') format('woff2');
     unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face{
-    font-family:'Fira Sans'; font-style:normal; font-weight:700; font-display:swap;
-    src:url('fonts/fira-sans-700-latin-ext.woff2') format('woff2');
+    font-family:'IBM Plex Mono'; font-style:normal; font-weight:700; font-display:swap;
+    src:url('fonts/ibm-plex-mono-700-latin-ext.woff2') format('woff2');
     unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
   }
-  @font-face{
-    font-family:'Fira Sans'; font-style:normal; font-weight:800; font-display:swap;
-    src:url('fonts/fira-sans-800-latin.woff2') format('woff2');
-    unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  @font-face{
-    font-family:'Fira Sans'; font-style:normal; font-weight:800; font-display:swap;
-    src:url('fonts/fira-sans-800-latin-ext.woff2') format('woff2');
-    unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-  }
-  @font-face{
-    font-family:'Fira Mono'; font-style:normal; font-weight:400; font-display:swap;
-    src:url('fonts/fira-mono-400-latin.woff2') format('woff2');
-    unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  @font-face{
-    font-family:'Fira Mono'; font-style:normal; font-weight:400; font-display:swap;
-    src:url('fonts/fira-mono-400-latin-ext.woff2') format('woff2');
-    unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-  }
-  @font-face{
-    font-family:'Fira Mono'; font-style:normal; font-weight:700; font-display:swap;
-    src:url('fonts/fira-mono-700-latin.woff2') format('woff2');
-    unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  @font-face{
-    font-family:'Fira Mono'; font-style:normal; font-weight:700; font-display:swap;
-    src:url('fonts/fira-mono-700-latin-ext.woff2') format('woff2');
-    unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-  }
-
   :root{
     /* --- papel e tinta --- */
     --paper:#ffffff;
@@ -103,9 +75,9 @@
     --shadow-sm:0 1px 2px rgba(21,24,29,.05), 0 2px 8px rgba(21,24,29,.045);
     --shadow-md:0 2px 4px rgba(21,24,29,.05), 0 14px 30px rgba(21,24,29,.085);
 
-    --sans:"Fira Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    --mono:"Fira Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-    --display:"Sedgwick Ave Display","Fira Sans",system-ui,cursive;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --display:"Sedgwick Ave Display","IBM Plex Sans",system-ui,cursive;
   }
 
   *{box-sizing:border-box}
@@ -171,7 +143,7 @@
   nav.tabs{display:flex;gap:6px;margin:22px 0 24px;border-bottom:2px solid var(--line)}
   .tab{
     flex:1;text-align:center;padding:11px 8px;cursor:pointer;user-select:none;
-    font-family:var(--display);font-weight:400;font-size:23px;
+    font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.11em;
     color:var(--ink-faint);background:none;border:none;
     border-bottom:3px solid transparent;margin-bottom:-2px;
     transition:color .15s, border-color .15s;
@@ -215,7 +187,7 @@
   .reveal-btn{
     margin:16px 0 4px;width:100%;padding:17px;border:none;border-radius:10px;cursor:pointer;
     background:var(--azul);color:#fff;font-family:var(--sans);
-    font-family:var(--display);font-weight:400;font-size:23px;
+    text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:15px;
     box-shadow:var(--shadow-md);overflow:hidden;position:relative;
     border-bottom:5px solid var(--preta);   /* ponteira */
     transition:filter .15s, transform .05s;
@@ -235,7 +207,7 @@
   }
   .grade:hover{filter:brightness(1.08)}
   .grade:active{transform:translateY(1px)}
-  .grade .g-label{font-family:var(--display);font-weight:400;font-size:18px;line-height:1.1}
+  .grade .g-label{text-transform:uppercase;letter-spacing:.07em;font-weight:700;font-size:13px}
   .grade .g-int{font-family:var(--mono);font-size:11px;opacity:.9}
   .grade .g-key{font-size:9px;opacity:.62;font-family:var(--mono)}
   /* faixa branca: ponteira preta continua, como no quimono */
@@ -248,7 +220,7 @@
     text-align:center;padding:52px 22px;background:var(--paper-warm);
     border:1px dashed var(--line-strong);border-radius:var(--radius);
   }
-  .empty-state h2{font-family:var(--display);font-weight:400;font-size:34px;margin:0 0 10px;line-height:1.1}
+  .empty-state h2{font-weight:700;font-size:24px;letter-spacing:-.01em;margin:0 0 10px;line-height:1.15}
   .empty-state p{color:var(--ink-soft);margin:0 0 4px;font-size:15px}
   .oss{font-family:var(--display);font-size:76px;line-height:1;color:var(--azul);margin-top:18px}
 
@@ -267,8 +239,8 @@
 
   .pos-group{margin-bottom:26px}
   .pos-group h3{
-    font-family:var(--display);font-weight:400;font-size:22px;
-    color:var(--azul);margin:0 0 10px;display:flex;align-items:baseline;gap:10px;
+    text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:12px;
+    color:var(--azul);margin:0 0 10px;display:flex;align-items:center;gap:10px;
     padding-bottom:7px;border-bottom:2px solid var(--azul-tint);
   }
   .pos-group h3 .count{
@@ -306,7 +278,7 @@
     background:var(--paper);border:1px solid var(--line-strong);border-radius:14px;
     width:100%;max-width:560px;box-shadow:0 24px 60px rgba(21,24,29,.28);padding:24px;
   }
-  .modal h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 16px;line-height:1.1}
+  .modal h2{font-weight:700;font-size:22px;letter-spacing:-.01em;margin:0 0 16px;line-height:1.15}
   label{
     display:block;font-size:11px;color:var(--ink-faint);text-transform:uppercase;
     letter-spacing:.11em;margin:15px 0 6px;font-weight:700;
@@ -363,7 +335,7 @@
 <div class="wrap">
   <header>
     <div class="wordmark">
-      <span class="oss-mark">Oss</span>
+      <span class="oss-mark">OSS</span>
       <small>revisão espaçada · jiu-jitsu</small>
     </div>
     <div class="belt" aria-label="faixa de progresso do dia">
