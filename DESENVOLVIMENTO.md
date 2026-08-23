@@ -169,6 +169,42 @@ Para não refazer o teste:
 
 ---
 
+## Ideias para depois
+
+Anotadas em 2026-08-23, sem prazo. Cada uma vem com o que ela esbarra, para a
+avaliação não começar do zero.
+
+### Seletor de faixa atual
+
+Escolher a própria faixa, mudando a cor do wordmark e o tema do app. Os tokens
+já existem (`--branca`, `--azul`, `--roxa`, `--marrom`, `--preta`) e a escolha
+caberia em `meta`.
+
+O que precisa ser resolvido antes de implementar: **as cores de faixa já estão
+ocupadas com dois outros significados** (decisão 5). Elas codificam o tipo do
+card e a progressão das quatro notas. Se a faixa do usuário virar cor de tema,
+um faixa-roxa passa a ver roxo como "eu" e como "gatilho" e como a nota "bom" —
+três sentidos na mesma cor. Provavelmente exige separar o tema da paleta
+semântica, e não só trocar variáveis.
+
+Dois detalhes menores: faixa branca como cor de tema não funciona sobre papel
+branco, e o wordmark hoje é `--grafite` de propósito, para ler como faixa preta
+surrada ao lado da ponteira (decisão 5) — colori-lo com a faixa do usuário
+desfaz isso.
+
+### Sincronização entre dispositivos com Supabase
+
+Já avaliado e adiado uma vez (decisão 8), então o que falta não é análise, é o
+gatilho: **o uso virar multi-dispositivo**. Enquanto for só celular, o custo
+(login, dependência de rede, fim do "abre offline no vestiário") não se paga.
+
+Quando for a hora: são ~11 KB de JSON por baralho, RLS por usuário, chave anon no
+cliente sem problema. O ponto sensível é que hoje `sGet`/`sSet` cascateiam com
+escrita síncrona e local; sincronizar traz conflito de versão entre dispositivos,
+que o modelo atual não tem onde representar.
+
+---
+
 ## Em aberto
 
 - Links de referência sobre currículo de BJJ, para atualizar os cards existentes
