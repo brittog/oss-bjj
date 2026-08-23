@@ -51,14 +51,15 @@ ilusão de saber; descrever como *você* faria é o que gruda.
 
 ## Design
 
-Papel branco com a trama do quimono ao fundo. O wordmark em Permanent Marker,
-texto e UI em IBM Plex Sans, números em IBM Plex Mono — todas auto-hospedadas em
-`fonts/`, nenhuma requisição para o Google. A display fica restrita ao wordmark:
-traço de marcador não sustenta corpo de texto nem rótulo pequeno. Os destaques usam as cores das faixas, e as
+Papel branco com a trama do quimono ao fundo. O wordmark em Sedgwick Ave
+Display, caixa alta, num grafite de faixa preta desbotada; texto e UI em IBM
+Plex Sans e números em IBM Plex Mono — todas auto-hospedadas em `fonts/`,
+nenhuma requisição para o Google. A display fica restrita ao wordmark: traço de
+marcador não sustenta corpo de texto nem rótulo pequeno. Os destaques usam as cores das faixas, e as
 quatro notas são pedaços de faixa com ponteira preta, na progressão
 branca → azul → roxa → marrom.
 
 ## Licenças
 
-Código sob MIT (veja `LICENSE`). As IBM Plex são SIL OFL 1.1 e a Permanent
-Marker é Apache 2.0; as licenças vão junto em `fonts/`.
+Código sob MIT (veja `LICENSE`). As fontes são SIL OFL 1.1 e vão com suas
+licenças em `fonts/OFL-*.txt`.
