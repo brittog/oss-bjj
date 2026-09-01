@@ -1,0 +1,95 @@
+name: Deploy web
+
+# Sobe por FTP a cada push, no mesmo padrão do nemi e do britto.cloud.
+#
+# Sobe uma lista EXPLÍCITA de arquivos/pastas, montada em dist/, em vez de
+# sincronizar o repositório com uma lista de exclusões — assim README.md,
+# CLAUDE.md, DESENVOLVIMENTO.md, LICENSE e curriculo-faixa-azul-bjj.md nunca
+# escapam para o document root, mesmo que alguém acrescente arquivos novos.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - manifest.json
+      - fonts/**
+      - icons/**
+      - .github/workflows/deploy.yml
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simular sem enviar nada (recomendado no primeiro teste)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir se os secrets estão configurados
+        env:
+          SERVER: ${{ secrets.FTP_SERVER }}
+          USERNAME: ${{ secrets.FTP_USERNAME }}
+          PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+        run: |
+          faltando=""
+          [ -n "$SERVER" ]     || faltando="$faltando FTP_SERVER"
+          [ -n "$USERNAME" ]   || faltando="$faltando FTP_USERNAME"
+          [ -n "$PASSWORD" ]   || faltando="$faltando FTP_PASSWORD"
+          [ -n "$REMOTE_DIR" ] || faltando="$faltando FTP_REMOTE_DIR"
+          if [ -n "$faltando" ]; then
+            echo "::error::Secrets ausentes:$faltando — configurar em Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          case "$REMOTE_DIR" in
+            */) ;;
+            *) echo "::error::FTP_REMOTE_DIR precisa terminar com barra (ex: /public_html/oss.britto.cloud/)"; exit 1 ;;
+          esac
+          echo "Secrets OK."
+
+      - name: Montar dist/ com os arquivos do app web
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for f in index.html manifest.json; do
+            if [ ! -f "$f" ]; then
+              echo "::error::arquivo esperado não encontrado: $f (renomeado ou removido?)"
+              exit 1
+            fi
+            cp "$f" dist/
+          done
+          for d in fonts icons; do
+            if [ ! -d "$d" ]; then
+              echo "::error::pasta esperada não encontrada: $d (renomeada ou removida?)"
+              exit 1
+            fi
+            cp -R "$d" dist/
+          done
+          echo "Arquivos a enviar:"
+          find dist -type f
+
+      - name: Enviar por FTP
+        # Pinado no commit da v4.3.5, não na tag: tags podem ser movidas, e
+        # esta action recebe as credenciais de FTP.
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_REMOTE_DIR }}
+          local-dir: ./dist/
+          # FTPS travou nessa conta Hostinger com "Timeout (control socket)"
+          # ao configurar o britto.cloud — ftp puro funcionou de primeira.
+          protocol: ftp
+          dry-run: ${{ inputs.dry_run == true }}
