@@ -131,9 +131,28 @@ baixo de propósito — não a use em botões ou na barra de progresso.
 
 ## Publicação
 
-Todos os caminhos (`fonts/`, `icons/`, `manifest.json`) são relativos, para o app
-funcionar em subdiretório. **A URL precisa terminar em barra** — `exemplo.com/oss/`,
-não `exemplo.com/oss` — ou tudo resolve contra a raiz do domínio e dá 404.
+**No ar em https://oss.britto.cloud** (Hostinger). Antes vivia em
+`walterbgaspar.adv.br/oss/` com upload manual; migrado em 01/09/2026 pro
+subdomínio próprio, com deploy automático — ver abaixo.
+
+Todos os caminhos (`fonts/`, `icons/`, `manifest.json`) são relativos, o que
+sobrou útil mesmo agora que o app vive na raiz do domínio (era exigido pra
+funcionar em subdiretório). **Se algum dia voltar a rodar em subdiretório, a
+URL precisa terminar em barra** — `exemplo.com/oss/`, não `exemplo.com/oss` —
+ou tudo resolve contra a raiz do domínio e dá 404.
+
+`localStorage` é por origem — quem usava o app em `walterbgaspar.adv.br/oss/`
+não vê o baralho salvo em `oss.britto.cloud` (ver nota de persistência acima).
+
+**Deploy é automático**: `.github/workflows/deploy.yml` sobe `index.html`,
+`manifest.json`, `fonts/` e `icons/` por FTP a cada push na `main` (lista
+explícita — nada além disso chega ao servidor). Requer os secrets
+`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` e `FTP_REMOTE_DIR`
+(`/public_html/oss/` — **relativo à raiz da conta FTP**, não o caminho
+completo que o hPanel mostra, que é outra coisa e não funciona aqui).
+`protocol: ftp` (não `ftps`) porque FTPS trava nessa conta Hostinger com
+timeout de conexão. Testar com `workflow_dispatch` + `dry_run: true` antes de
+confiar num push.
 
 Os ícones em `icons/` são gerados renderizando um HTML com o wordmark no Chrome
 headless e reduzindo com `sips`; não há binário de design no repo.
