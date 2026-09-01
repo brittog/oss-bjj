@@ -133,7 +133,11 @@ baixo de propósito — não a use em botões ou na barra de progresso.
 
 **No ar em https://oss.britto.cloud** (Hostinger). Antes vivia em
 `walterbgaspar.adv.br/oss/` com upload manual; migrado em 01/09/2026 pro
-subdomínio próprio, com deploy automático — ver abaixo.
+subdomínio próprio, com deploy automático — ver abaixo. O endereço antigo
+redireciona (301, configurado no hPanel, não por `.htaccess`) — precisou de
+**duas regras**, com e sem barra final (`/oss` e `/oss/`), porque só a
+versão sem barra pegava tráfego de início; um link normal de verdade
+(favorito, busca) quase sempre usa a barra.
 
 Todos os caminhos (`fonts/`, `icons/`, `manifest.json`) são relativos, o que
 sobrou útil mesmo agora que o app vive na raiz do domínio (era exigido pra
